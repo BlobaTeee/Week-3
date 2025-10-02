@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Enter height</h3><br>
+<input type="text" id="aHeight" name="height" value=""><br>
+
+<h3>Enter width</h3><br>
+<input type="text" id="aWidth" name="width" value=""><br>
+<h3>Enter weight (kg)</h3><br>
+<input type="text" id="aWeight" name="weight" value=""><br><br>
+<button onclick = "doCalc()">Calculate area</button>
+<p id="doCalc"></p>
+<button onclick = "doPerimeter()">Calculate perimeter</button>
+<p id="doPerimeter"></p>
+<button onclick = "doAverage()">Calculate average</button>
+<p id="doAverage"></p>
+<button onclick = "doBMI()">Calculate BMI</button>
+<p id="doBMI"></p>
+<h3>Enter hour</h3><br>
+<input type="text" id="hours" name="hour" value=""><br>
+<h3>Enter minute</h3><br>
+<input type="text" id="minutes" name="minute" value=""><br><br>
+<button onclick = "doTotalMinutes()">Calculate total minutes</button><br><br>
+<p id="doTotalMinutes"></p>
+
+    <script>     
+        function calcRectangleArea(aWidth, aHeight) {
+            let area = aWidth * aHeight;
+            return area;    
+        }
+
+        function calcPerimeter(aWidth, aHeight) {
+            let perimeter = 2 * (aWidth + aHeight);
+            return perimeter;    
+        }
+
+        function calcAverage(aWidth, aHeight) {
+            let average = (aWidth + aHeight) / 2;
+            return average;    
+        }
+
+        function calcBMI(aWeight, aHeight) {
+            let BMI = aWeight / (aHeight*aHeight);
+            return BMI;              
+        }
+
+        function totalMinutes(hours, minutes) {
+            let total = (hours * 60) + minutes;
+            return total;
+        }
+
+        function doCalc(){
+            let newWidth = document.getElementById("aWidth").value;
+            let newHeight = document.getElementById("aHeight").value;
+            let newArea = calcRectangleArea(newWidth, newHeight);
+            document.getElementById("doCalc").innerHTML = "The area is: " + newArea;
+        }
+
+        function doPerimeter(){
+            let newWidth = document.getElementById("aWidth").value;
+            let newHeight = document.getElementById("aHeight").value;
+            let newPerimeter = calcPerimeter(newWidth, newHeight);
+            document.getElementById("doPerimeter").innerHTML = "The perimeter is: " + newPerimeter;
+        }
+
+        function doAverage(){
+            let newWidth = document.getElementById("aWidth").value;
+            let newHeight = document.getElementById("aHeight").value;
+            let newAverage = calcAverage(newWidth, newHeight);
+            document.getElementById("doAverage").innerHTML = "The average is: " + newAverage;
+        }
+
+        function doBMI(){
+            let newWeight = document.getElementById("aWeight").value;
+            let newHeight = document.getElementById("aHeight").value;
+            let newBMI = calcBMI(newWeight, newHeight);
+            document.getElementById("doBMI").innerHTML = "The BMI is: " + newBMI;
+        }
+        
+        function doTotalMinutes(){
+            let hours = document.getElementById("hours").value;
+            let minutes = document.getElementById("minutes").value;
+            let total = totalMinutes(hours, minutes);
+            document.getElementById("doTotalMinutes").innerHTML = "Total minutes: " + total;
+        }
+    </script>
+</body>
+</html>
